@@ -731,6 +731,29 @@
 
                 if (visibleCount === 0) {
                     grid.innerHTML = '<div class="col-span-full text-center py-24 text-xs text-slate-500 font-mono">বর্তমানে কোনো সক্রিয় প্রজেক্ট নেই।</div>';
+                } else {
+                    // প্রতিটি রো-এর নিচে অ্যাড ব্যানার (মোবাইলে ২টি, ট্যাবে ৩টি, ডেস্কটপে ৪টি প্রজেক্টের পর)
+                    const colsPerRow = window.innerWidth >= 1024 ? 4 : (window.innerWidth >= 640 ? 3 : 2);
+                    const cards = Array.from(grid.children);
+                    cards.forEach((card, index) => {
+                        if ((index + 1) % colsPerRow === 0 || index === cards.length - 1) {
+                            const adWrap = document.createElement('div');
+                            adWrap.className = 'col-span-full flex justify-center items-center py-1';
+                            adWrap.style.minHeight = '50px';
+                            const adFrame = document.createElement('iframe');
+                            adFrame.width = '320';
+                            adFrame.height = '50';
+                            adFrame.setAttribute('frameborder', '0');
+                            adFrame.setAttribute('scrolling', 'no');
+                            adFrame.style.cssText = 'border:0; width:320px; height:50px; max-width:100%; overflow:hidden; background:transparent;';
+                            adFrame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;}</style></head><body>' +
+                                '<scr' + 'ipt>atOptions = {"key":"92c2e8debf73e54cbfd0a7d4150fe41a","format":"iframe","height":50,"width":320,"params":{}};</scr' + 'ipt>' +
+                                '<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/92c2e8debf73e54cbfd0a7d4150fe41a"></scr' + 'ipt>' +
+                                '</body></html>';
+                            adWrap.appendChild(adFrame);
+                            card.insertAdjacentElement('afterend', adWrap);
+                        }
+                    });
                 }
 
                 setTimeout(checkAndOpenDirectProject, 100);
